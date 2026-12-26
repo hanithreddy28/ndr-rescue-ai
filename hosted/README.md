@@ -36,7 +36,16 @@ Without a sandbox key, the public dashboard runs a clearly labelled synthetic de
 - `POST /api/eval/conversations`: `{"awb":"...","tms_api_key":"..."}` → `{"conversation_id":"...","messages":[{"text":"..."}]}`
 - `POST /api/eval/conversations/{id}/messages`: `{"text":"..."}` → `{"messages":[{"text":"..."}]}`
 
-No API key is required for the synthetic demo. The real TMS key-creation service returned HTTP 500 in earlier tests, so the real authenticated write-back has not yet been verified. The public app is not a production customer communications service; do not enter real personal/customer information in the synthetic demo.
+No API key is required for the synthetic demo.
+Live TMS verification was completed on 26 December 2026.
+Tenant creation succeeded with HTTP 201 after an earlier
+HTTP 500 error. The hosted evaluation API successfully
+processed a customer confirmation, and the TMS shipment
+timeline confirmed REATTEMPT_SCHEDULED for 28 December,
+morning. Other live action types remain to be verified.
+
+Do not enter real personal or customer information
+in the synthetic demo.
 
 ## Hosted trade-offs
 
