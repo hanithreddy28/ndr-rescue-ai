@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dellivery | Delivery chat</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="chat-body">
+  <main class="chat-shell">
+    <header class="chat-header"><div class="chat-avatar">D</div><div><h1>Delivery help</h1><small>Automated assistant · Dellivery</small></div></header>
+    <div id="context" class="chat-context">Loading your delivery…</div>
+    <div id="messages" class="chat-messages" aria-live="polite"><div class="date-tag">Delivery conversation</div></div>
+    <div id="warning" class="chat-warning hidden" role="alert"></div>
+    <div class="chat-options" id="options"><button class="button secondary compact" data-reply="Yes, correct">Confirm</button><button class="button secondary compact" data-reply="Please deliver tomorrow morning">New slot</button><button class="button secondary compact" data-reply="STOP">Opt out</button></div>
+    <form class="chat-input" id="form"><input id="text" aria-label="Message" placeholder="Type your message…" maxlength="2500" autocomplete="off" required><button class="button primary" id="send">Send</button></form>
+    <div class="chat-foot">Please don't share payment credentials or OTPs.</div>
+  </main>
+<script src="/static/chat.js" defer></script></body></html>

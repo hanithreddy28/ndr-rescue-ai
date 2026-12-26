@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NDR Rescue — failed delivery operations console">
+  <title>NDR Rescue | Operations</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="NDR Rescue home"><span class="logo">nr<span>.</span></span><span>NDR Rescue <small>OPERATIONS</small></span></a>
+  <div class="top-actions"><span id="mode" class="pill neutral">Connecting…</span><button id="sync" class="button secondary">↻ Sync shipments</button></div>
+</header>
+<main class="shell">
+  <section class="heading"><div><p class="eyebrow">DELIVERY RECOVERY</p><h1>Failed deliveries</h1><p>Resolve exceptions before parcels are returned to the sender.</p></div><div class="live-indicator"><span></span><span id="sync-label">Updating console</span></div></section>
+  <div id="auth" class="notice hidden"><strong>Operations access</strong><p>Enter the token configured by your deployment administrator.</p><form id="auth-form" class="inline"><input id="ops-token" type="password" placeholder="Operations token" required><button class="button primary">Unlock</button></form></div>
+  <div id="demo-note" class="notice hidden"><span><strong>Demo workspace</strong> — six synthetic shipments. Replies and write-backs stay in this local simulation.</span><button id="reset" class="button secondary compact">Reset demo</button></div>
+  <div id="error" role="alert" class="notice error hidden"></div>
+  <section class="metrics" aria-label="Recovery metrics">
+    <div class="metric"><div>Contacted <span class="metric-icon">↗</span></div><strong id="contacted">—</strong><small>Chats started</small></div>
+    <div class="metric"><div>Resolved <span class="metric-icon">✓</span></div><strong id="resolved">—</strong><small>Recorded outcomes</small></div>
+    <div class="metric"><div>Rescued <span class="metric-icon">↺</span></div><strong id="rescued">—</strong><small id="rescued-detail">Of contacted shipments</small></div>
+    <div class="metric"><div>Median resolution <span class="metric-icon">◷</span></div><strong id="median">—</strong><small>Minutes from first contact</small></div>
+  </section>
+  <div class="workspace">
+    <section class="panel shipments">
+      <div class="panelhead"><div><h2>Shipment inbox <span id="count" class="count">0</span></h2><p id="review">Customer conversations</p></div></div>
+      <div class="filters">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Search AWB or brand" aria-label="Search AWB or brand"></label>
+        <select id="status" aria-label="Filter status"><option value="">All statuses</option><option value="waiting">Waiting</option><option value="resolved">Resolved</option><option value="needs_review">Needs review</option><option value="human">Human assigned</option><option value="opted_out">Opted out</option><option value="closed">Closed</option><option value="writing">Saving</option></select>
+        <select id="reason" aria-label="Filter reason"><option value="">All reasons</option><option value="CUSTOMER_NOT_REACHABLE">Unreachable</option><option value="ADDRESS_ISSUE">Address issue</option><option value="CUSTOMER_REFUSED">Refused</option><option value="COD_NOT_READY">Cash unavailable</option><option value="FUTURE_DELIVERY_REQUESTED">Future delivery</option></select>
+      </div>
+      <div class="tablewrap"><table><thead><tr><th>AWB / brand</th><th>Reason</th><th>Language</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">No matching shipments.</div></div>
+      <form class="start-form" id="start-form"><input id="awb" placeholder="Enter shipment AWB" aria-label="Enter shipment AWB" required><button class="button secondary">Open shipment</button></form>
+    </section>
+    <section class="panel detail" id="detail">
+      <div class="empty detail-empty"><div class="empty-icon">✉</div><h2>Select a shipment</h2><p>Review its conversation, write-back history or take over from the agent.</p></div>
+    </section>
+  </div>
+  <footer><span>NDR Rescue · Dellivery pilot</span><span>Private-by-design • Customer details redacted in operations view</span></footer>
+</main>
+<script src="/static/dashboard.js" defer></script>
+</body>
+</html>
